@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Brand Inquiry — Work With Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a84c;
+  --gold-light:#f5edd8;
+  --gold-dark:#9a7030;
+  --ink:#0e0c0a;
+  --ink2:#1c1814;
+  --muted:#8a7e74;
+  --border:#2e2820;
+  --border-light:#e8ddd0;
+  --bg:#f9f6f2;
+  --white:#ffffff;
+  --success:#4a7c59;
+}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* Hero */
+.hero{
+  background:var(--ink);
+  padding:64px 32px 56px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 80% 20%, #c9a84c18 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 80%, #c9a84c0d 0%, transparent 50%);
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:50%;
+  transform:translateX(-50%);
+  width:120px;height:1px;
+  background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+.hero-inner{position:relative;z-index:1}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:24px;
+}
+.hero-eyebrow span{width:24px;height:1px;background:var(--gold);display:block}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,6vw,54px);
+  font-weight:500;color:var(--white);
+  line-height:1.15;margin-bottom:16px;
+}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{
+  font-size:15px;color:#a09488;
+  max-width:500px;margin:0 auto;
+  line-height:1.75;font-weight:300;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:48px;
+  margin-top:36px;flex-wrap:wrap;
+}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:24px;font-weight:500;color:var(--gold)}
+.stat-label{font-size:11px;color:#6a5e56;letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+
+/* Form wrap */
+.form-wrap{max-width:700px;margin:0 auto;padding:52px 24px 80px}
+
+.section-label{
+  display:flex;align-items:center;gap:12px;
+  font-size:10px;font-weight:500;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--gold-dark);
+  margin-bottom:22px;
+}
+.section-label::before{content:'';width:20px;height:1px;background:var(--gold)}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border-light)}
+
+.field{margin-bottom:20px}
+label{
+  display:block;font-size:13px;font-weight:500;
+  color:var(--ink);margin-bottom:7px;
+}
+label .req{color:var(--gold-dark);margin-left:2px}
+label .hint{font-size:12px;font-weight:300;color:var(--muted);margin-left:6px}
+
+input[type=text],input[type=email],input[type=tel],
+input[type=url],input[type=number],select,textarea{
+  width:100%;padding:13px 16px;
+  border:1.5px solid var(--border-light);
+  border-radius:10px;
+  font-family:'Outfit',sans-serif;font-size:14px;
+  color:var(--ink);background:var(--white);
+  transition:border-color .2s,box-shadow .2s;outline:none;
+  -webkit-appearance:none;
+}
+input::placeholder,textarea::placeholder{color:#c4b8ae}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px #c9a84c15;
+}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a7e74' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:36px;cursor:pointer;
+}
+textarea{resize:vertical;min-height:100px;line-height:1.6}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:520px){.grid-2{grid-template-columns:1fr}}
+
+/* Check group */
+.check-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.check-item{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 14px;border:1.5px solid var(--border-light);
+  border-radius:8px;cursor:pointer;font-size:13px;
+  color:var(--muted);transition:all .15s;
+  user-select:none;background:var(--white);
+}
+.check-item:has(input:checked){
+  border-color:var(--gold);
+  background:var(--gold-light);color:var(--gold-dark);
+}
+.check-item input{width:15px;height:15px;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
+
+/* Budget selector */
+.budget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+@media(max-width:480px){.budget-grid{grid-template-columns:repeat(2,1fr)}}
+.budget-opt{
+  border:1.5px solid var(--border-light);border-radius:10px;
+  padding:12px 8px;text-align:center;cursor:pointer;
+  transition:all .15s;background:var(--white);
+  user-select:none;
+}
+.budget-opt:has(input:checked){
+  border-color:var(--gold);background:var(--gold-light);
+}
+.budget-opt input{display:none}
+.budget-opt .b-amount{
+  font-family:'Playfair Display',serif;
+  font-size:16px;font-weight:500;color:var(--ink);
+  display:block;margin-bottom:2px;
+}
+.budget-opt:has(input:checked) .b-amount{color:var(--gold-dark)}
+.budget-opt .b-label{font-size:11px;color:var(--muted)}
+
+/* Highlight card */
+.info-card{
+  background:var(--ink);border-radius:14px;
+  padding:20px 24px;margin:32px 0 28px;
+  display:flex;gap:16px;align-items:flex-start;
+}
+.info-card .icon{font-size:22px;margin-top:2px}
+.info-card p{font-size:13px;color:#a09488;line-height:1.7}
+.info-card strong{color:var(--gold);font-weight:500}
+
+/* Timeline */
+.timeline-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px}
+.timeline-opt{
+  border:1.5px solid var(--border-light);border-radius:10px;
+  padding:12px 14px;cursor:pointer;transition:all .15s;
+  background:var(--white);user-select:none;
+}
+.timeline-opt:has(input:checked){
+  border-color:var(--gold);background:var(--gold-light);
+}
+.timeline-opt input{display:none}
+.timeline-opt .t-main{font-size:13px;font-weight:500;color:var(--ink)}
+.timeline-opt:has(input:checked) .t-main{color:var(--gold-dark)}
+.timeline-opt .t-sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* Submit */
+.btn-submit{
+  width:100%;padding:17px;
+  background:var(--ink);color:var(--white);
+  border:none;border-radius:12px;
+  font-family:'Outfit',sans-serif;font-size:15px;font-weight:500;
+  cursor:pointer;letter-spacing:.3px;
+  transition:background .2s,transform .1s;
+  margin-top:10px;position:relative;overflow:hidden;
+}
+.btn-submit::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,#c9a84c22,transparent);
+  opacity:0;transition:opacity .2s;
+}
+.btn-submit:hover{background:#1c1814}
+.btn-submit:hover::before{opacity:1}
+.btn-submit:active{transform:scale(0.99)}
+
+/* Success */
+.success-screen{
+  display:none;text-align:center;padding:60px 24px;
+}
+.success-icon{
+  width:72px;height:72px;
+  background:var(--ink);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;margin:0 auto 24px;
+}
+.success-screen h2{
+  font-family:'Playfair Display',serif;
+  font-size:34px;font-weight:500;color:var(--ink);margin-bottom:12px;
+}
+.success-screen p{font-size:14px;color:var(--muted);line-height:1.8;max-width:420px;margin:0 auto}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span></span>Brand Partnership Inquiry<span></span></div>
+    <h1>Grow Your Brand With<br><em>Trusted</em> Creators</h1>
+    <p>We connect Indian beauty and skincare brands with the right micro-influencers — real creators, real audiences, real results.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Creators</div></div>
+      <div class="stat"><div class="stat-num">₹0</div><div class="stat-label">Upfront cost</div></div>
+      <div class="stat"><div class="stat-num">48hr</div><div class="stat-label">Response time</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="form-wrap">
+  <div class="success-screen" id="success">
+    <div class="success-icon">✦</div>
+    <h2>Inquiry Received!</h2>
+    <p>Thank you for reaching out. We'll review your details and get back to you within 48 hours with a tailored campaign proposal.</p>
+  </div>
+
+  <form id="mainForm" action="https://formspree.io/f/mgodgdqr" method="POST" onsubmit="handleSubmit(event)" novalidate>
+
+    <!-- Section 1: Brand Info -->
+    <div class="section-label">Brand details</div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Brand / Company name <span class="req">*</span></label>
+        <input type="text" name="Brand Name" placeholder="e.g. Glow Essentials" required/>
+      </div>
+      <div class="field">
+        <label>Your name <span class="req">*</span></label>
+        <input type="text" name="Contact Name" placeholder="Your full name" required/>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Email address <span class="req">*</span></label>
+        <input type="email" name="email" placeholder="brand@gmail.com" required/>
+      </div>
+      <div class="field">
+        <label>WhatsApp / Phone <span class="req">*</span></label>
+        <input type="tel" name="Phone" placeholder="+91 98765 43210" required/>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Brand website <span class="hint">(optional)</span></label>
+        <input type="url" name="Website" placeholder="https://yourbrand.com"/>
+      </div>
+      <div class="field">
+        <label>Instagram handle <span class="hint">(optional)</span></label>
+        <input type="text" name="Instagram" placeholder="@yourbrand"/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>What category is your brand? <span class="req">*</span></label>
+      <select name="Brand Category" required>
+        <option value="" disabled selected>Select your category</option>
+        <option>Skincare</option>
+        <option>Makeup & Cosmetics</option>
+        <option>Haircare</option>
+        <option>Ayurvedic / Herbal</option>
+        <option>Men's Grooming</option>
+        <option>Fragrance / Perfume</option>
+        <option>Wellness & Supplements</option>
+        <option>Baby & Mother Care</option>
+        <option>Fashion & Lifestyle</option>
+        <option>Food & Nutrition</option>
+        <option>Fitness & Sports</option>
+        <option>Tech & Gadgets</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <!-- Section 2: Campaign -->
+    <div class="section-label" style="margin-top:36px">Campaign details</div>
+
+    <div class="field">
+      <label>What do you want to achieve? <span class="req">*</span></label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" name="Goal" value="Brand Awareness"/> Brand awareness</label>
+        <label class="check-item"><input type="checkbox" name="Goal" value="Product Launch"/> Product launch</label>
+        <label class="check-item"><input type="checkbox" name="Goal" value="Sales & Conversions"/> Sales & conversions</label>
+        <label class="check-item"><input type="checkbox" name="Goal" value="Followers Growth"/> Followers growth</label>
+        <label class="check-item"><input type="checkbox" name="Goal" value="UGC Content"/> UGC content creation</label>
+        <label class="check-item"><input type="checkbox" name="Goal" value="App Downloads"/> App downloads</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>What type of content do you need?</label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" name="Content Type" value="Instagram Reels"/> Instagram Reels</label>
+        <label class="check-item"><input type="checkbox" name="Content Type" value="Static Posts"/> Static posts</label>
+        <label class="check-item"><input type="checkbox" name="Content Type" value="Instagram Stories"/> Stories</label>
+        <label class="check-item"><input type="checkbox" name="Content Type" value="YouTube Videos"/> YouTube videos</label>
+        <label class="check-item"><input type="checkbox" name="Content Type" value="YouTube Shorts"/> YouTube Shorts</label>
+        <label class="check-item"><input type="checkbox" name="Content Type" value="Not Sure"/> Not sure yet</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Who is your target audience?</label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" name="Audience" value="Women 18-24"/> Women 18–24</label>
+        <label class="check-item"><input type="checkbox" name="Audience" value="Women 25-35"/> Women 25–35</label>
+        <label class="check-item"><input type="checkbox" name="Audience" value="Men 18-30"/> Men 18–30</label>
+        <label class="check-item"><input type="checkbox" name="Audience" value="Mothers"/> Mothers</label>
+        <label class="check-item"><input type="checkbox" name="Audience" value="Students"/> Students</label>
+        <label class="check-item"><input type="checkbox" name="Audience" value="All"/> All audiences</label>
+      </div>
+    </div>
+
+    <!-- Section 3: Budget -->
+    <div class="info-card">
+      <div class="icon">💡</div>
+      <p>We work with brands of all sizes. <strong>No minimum budget required.</strong> We'll recommend the best campaign size based on your goals and budget below.</p>
+    </div>
+
+    <div class="section-label">Campaign budget</div>
+
+    <div class="field">
+      <label>Monthly influencer marketing budget <span class="req">*</span></label>
+      <div class="budget-grid">
+        <label class="budget-opt"><input type="radio" name="Budget" value="Below ₹10,000" required/><span class="b-amount">₹10K</span><span class="b-label">Below ₹10,000</span></label>
+        <label class="budget-opt"><input type="radio" name="Budget" value="₹10,000 – ₹25,000"/><span class="b-amount">₹25K</span><span class="b-label">₹10K – ₹25K</span></label>
+        <label class="budget-opt"><input type="radio" name="Budget" value="₹25,000 – ₹50,000"/><span class="b-amount">₹50K</span><span class="b-label">₹25K – ₹50K</span></label>
+        <label class="budget-opt"><input type="radio" name="Budget" value="₹50,000 – ₹1,00,000"/><span class="b-amount">₹1L</span><span class="b-label">₹50K – ₹1L</span></label>
+        <label class="budget-opt"><input type="radio" name="Budget" value="₹1,00,000 – ₹3,00,000"/><span class="b-amount">₹3L</span><span class="b-label">₹1L – ₹3L</span></label>
+        <label class="budget-opt"><input type="radio" name="Budget" value="Above ₹3,00,000"/><span class="b-amount">₹3L+</span><span class="b-label">Above ₹3L</span></label>
+      </div>
+    </div>
+
+    <!-- Section 4: Timeline -->
+    <div class="section-label" style="margin-top:36px">Timeline</div>
+
+    <div class="field">
+      <label>When do you want to start? <span class="req">*</span></label>
+      <div class="timeline-opts">
+        <label class="timeline-opt"><input type="radio" name="Timeline" value="ASAP" required/><div class="t-main">ASAP</div><div class="t-sub">Within this week</div></label>
+        <label class="timeline-opt"><input type="radio" name="Timeline" value="This Month"/><div class="t-main">This month</div><div class="t-sub">Within 30 days</div></label>
+        <label class="timeline-opt"><input type="radio" name="Timeline" value="Next Month"/><div class="t-main">Next month</div><div class="t-sub">Planning ahead</div></label>
+        <label class="timeline-opt"><input type="radio" name="Timeline" value="Just Exploring"/><div class="t-main">Just exploring</div><div class="t-sub">No rush</div></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Have you worked with influencers before?</label>
+      <select name="Past Experience">
+        <option value="" disabled selected>Select one</option>
+        <option>No — this is our first time</option>
+        <option>Yes — but results were poor</option>
+        <option>Yes — it worked well</option>
+        <option>We've used celebrity influencers only</option>
+      </select>
+    </div>
+
+    <!-- Section 5: Final -->
+    <div class="section-label" style="margin-top:36px">Tell us more</div>
+
+    <div class="field">
+      <label>Describe your product or campaign idea <span class="hint">(optional)</span></label>
+      <textarea name="Campaign Description" placeholder="e.g. We're launching a new vitamin C serum and want 5–10 micro-influencers to create honest review Reels targeting women aged 20–35 in metro cities…"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Any specific influencers or creators you admire? <span class="hint">(optional)</span></label>
+      <input type="text" name="Influencer References" placeholder="e.g. @indianskinblog, @corallista — or just describe the vibe"/>
+    </div>
+
+    <div class="field" style="margin-top:8px">
+      <label class="check-item" style="border-color:var(--border-light);padding:12px 16px;border-radius:10px;width:100%">
+        <input type="checkbox" required/>
+        <span style="font-size:13px;color:var(--muted);font-weight:300">I agree to be contacted by the agency regarding my campaign inquiry. My details will not be shared with third parties.</span>
+      </label>
+    </div>
+
+    <button type="submit" class="btn-submit">Submit Inquiry ✦</button>
+
+  </form>
+</div>
+
+<script>
+async function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('mainForm');
+  const btn = form.querySelector('.btn-submit');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+
+  const data = new FormData();
+  form.querySelectorAll('input[name], select[name], textarea[name]').forEach(el => {
+    if(el.type === 'checkbox' || el.type === 'radio') {
+      if(el.checked) data.append(el.name, el.value || 'Yes');
+    } else {
+      data.append(el.name, el.value);
+    }
+  });
+
+  try {
+    const res = await fetch(form.action, {
+      method:'POST', body:data,
+      headers:{'Accept':'application/json'}
+    });
+    if(res.ok) {
+      form.style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    } else {
+      btn.textContent = 'Something went wrong — try again';
+      btn.disabled = false;
+    }
+  } catch(err) {
+    btn.textContent = 'Network error — try again';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
